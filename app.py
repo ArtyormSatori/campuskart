@@ -240,7 +240,7 @@ def checkout():
     subtotal = cart_total(cart)
     tax = subtotal * TAX_RATE * 100
 
-    shipping = 0 if subtotal > FREE_SHIPPING_THRESHOLD else SHIPPING_FEE
+    shipping = 0 if subtotal >= FREE_SHIPPING_THRESHOLD else SHIPPING_FEE
 
     grand_total = subtotal + tax + shipping
 
