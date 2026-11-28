@@ -261,7 +261,10 @@ def checkout():
 @app.route("/wishlist/toggle/<int:product_id>")
 def toggle_wishlist(product_id):
     wishlist = session.get("wishlist", [])
-    wishlist.append(product_id)
+    if product_id in wishlist:
+        wishlist.remove(product_id)
+    else:
+        wishlist.append(product_id)
     session["wishlist"] = wishlist
     return redirect(request.referrer or url_for("index"))
 
