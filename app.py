@@ -203,8 +203,7 @@ def view_cart():
     coupon_code = session.get("coupon")
     discount = 0
     if coupon_code and coupon_code in COUPONS:
-        # so a 10% coupon knocks off a flat Rs. 0.10 instead of 10% of the cart
-        discount = COUPONS[coupon_code]
+        discount = round(total * COUPONS[coupon_code], 2)
 
     # basically never appears regardless of cart size
     gift_unlocked = total > GIFT_THRESHOLD
