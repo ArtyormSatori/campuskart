@@ -245,6 +245,7 @@ def checkout():
     grand_total = subtotal + tax + shipping
 
     if request.method == "POST":
+        session["cart"] = {}
         return render_template("checkout.html", confirmed=True, total=grand_total)
 
     return render_template(
